@@ -1,0 +1,195 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* LIGHT MODE*/
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #111;
+
+  /* One Piece ocean gradient */
+  background: radial-gradient(
+      circle at top,
+      rgba(255, 0, 0, 0.15),
+      transparent 40%
+    ),
+    linear-gradient(rgba(236, 236, 244, 0.5), rgba(198, 198, 205, 0.7)),
+    url("./light-mode.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* DARK MODE*/
+body.dark {
+  color: #ffffff;
+
+  background: linear-gradient(rgba(10, 10, 30, 0.5), rgba(5, 5, 15, 0.7)),
+    url("./darkmode.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* NAVBAR*/
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+
+  background: rgba(26, 26, 46, 0.85);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* LIGHT MODE */
+body.light .navbar {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* TITLE */
+.navbar h1 {
+  margin: 0;
+  color: #e63946;
+  letter-spacing: 1px;
+  font-size: 22px;
+}
+
+/* THEME BUTTON */
+.navbar button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.2s ease;
+}
+
+.navbar button:hover {
+  transform: scale(1.1);
+}
+
+/*SEARCH*/
+.search-section {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px;
+}
+
+.search-section input {
+  width: 320px;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.search-section button {
+  padding: 12px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #e63946;
+  color: #fff;
+}
+
+/* MAIN CONTENT */
+.container {
+  padding: 0 40px 40px;
+}
+
+section {
+  margin-bottom: 50px;
+}
+
+section h2 {
+  margin-bottom: 20px;
+  color: #f1faee;
+}
+
+body.light section h2 {
+  color: #111;
+}
+
+/* GRID / CARDS*/
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(31, 31, 58, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 14px;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+body.light .card {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 10px 0 4px;
+}
+
+.card p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* SAGAS*/
+.saga-list {
+  list-style: none;
+  padding: 0;
+  columns: 2;
+}
+
+.saga-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+body.light .saga-list li {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* RESPONSIVE*/
+@media (max-width: 768px) {
+  .search-section input {
+    width: 100%;
+  }
+
+  .container {
+    padding: 0 20px 30px;
+  }
+
+  .saga-list {
+    columns: 1;
+  }
+}

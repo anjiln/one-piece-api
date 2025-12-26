@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>One Piece Web App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <h1>🏴‍☠️ One Piece</h1>
+    <button id="themeToggle">☀️</button>
+  </header>
+
+  <!-- SEARCH SECTION -->
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search anime or character">
+    <button id="searchBtn">Search</button>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- SEARCH RESULTS -->
+    <section>
+      <h2>Search Results</h2>
+      <div id="results" class="grid"></div>
+    </section>
+
+    <!-- SAGAS -->
+    <section>
+      <h2>One Piece Sagas</h2>
+      <ul id="sagas" class="saga-list"></ul>
+    </section>
+
+  </main>
+      
+  <script src="script.js"></script>
+</body>
+</html>
